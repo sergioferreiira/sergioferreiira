@@ -1,8 +1,0 @@
-[
-  {"arquivo": "noma", "nome": "NOMA TCG", "tipo": "Plataforma de eventos", "texto": "Estoque, caixa e venda em estande, com vários logins e leitura de código pelo celular.", "tecnologia": "Web, VPS", "status": "Em produção", "cor": "#F2B134", "arte": "estande"},
-  {"arquivo": "tcg-scan", "nome": "TCG Scan", "tipo": "Cadastro em lote", "texto": "Passa a pilha no scanner, reconhece cada carta e monta o arquivo de cadastro.", "tecnologia": "Python, JavaScript", "status": "Em uso", "cor": "#6FC3A6", "arte": "scanner"},
-  {"arquivo": "central-de-notas", "nome": "Central de Notas", "tipo": "Custos e notas fiscais", "texto": "Liga cada item da nota ao produto da loja e mostra quanto ele custou.", "tecnologia": "React, TypeScript", "status": "No ar", "cor": "#EE7F5B", "arte": "nota"},
-  {"arquivo": "meta-scout", "nome": "Meta Scout", "tipo": "Análise de torneios", "texto": "Mostra quais cartas os torneios estão usando e quais faltam no estoque.", "tecnologia": "JavaScript", "status": "Em uso", "cor": "#7DB4EA", "arte": "barras"},
-  {"arquivo": "ferramentas", "nome": "Ferramentas", "tipo": "Extensão de navegador", "texto": "Junta as automações da loja e libera em cada computador só o que ele usa.", "tecnologia": "JavaScript", "status": "Em construção", "cor": "#B9A3EC", "arte": "chaves"},
-  {"arquivo": "fluente", "nome": "Fluente", "tipo": "Jogo de mundo aberto", "texto": "Você vive a vida do personagem em inglês e só zera quando chega ao C1.", "tecnologia": "Godot", "status": "Em construção", "cor": "#F29BB5", "arte": "cidade"}
-]

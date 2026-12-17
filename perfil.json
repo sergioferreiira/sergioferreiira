@@ -1,0 +1,48 @@
+{
+  "usuario": "sergioferreiira",
+  "nome": ["Sergio", "Ferreira"],
+  "frases": ["Software para lojas de card game", "Feito por quem trabalha no balcão", "Python, JavaScript e React"],
+
+  "cores": {"tinta": "#0C2731", "mesa": "#123B47", "papel": "#F6F4EC", "suave": "#4C666D", "claro": "#BFDAD8", "feixe": "#7CF5D0"},
+
+  "projetos": [
+    {"id": "noma", "nome": "NOMA TCG", "tipo": "Plataforma de eventos", "texto": "Estoque, caixa e venda em estande, com vários logins e leitura de código pelo celular.", "tecnologia": "Web, VPS", "status": "Em produção", "cor": "#F2B134", "arte": "estande"},
+    {"id": "tcg-scan", "nome": "TCG Scan", "tipo": "Cadastro em lote", "texto": "Passa a pilha no scanner, reconhece cada carta e monta o arquivo de cadastro.", "tecnologia": "Python, JavaScript", "status": "Em uso", "cor": "#6FC3A6", "arte": "scanner"},
+    {"id": "central-de-notas", "nome": "Central de Notas", "tipo": "Custos e notas fiscais", "texto": "Liga cada item da nota ao produto da loja e mostra quanto ele custou.", "tecnologia": "React, TypeScript", "status": "No ar", "cor": "#EE7F5B", "arte": "nota"},
+    {"id": "meta-scout", "nome": "Meta Scout", "tipo": "Análise de torneios", "texto": "Mostra quais cartas os torneios estão usando e quais faltam no estoque.", "tecnologia": "JavaScript", "status": "Em uso", "cor": "#7DB4EA", "arte": "barras"},
+    {"id": "ferramentas", "nome": "Ferramentas", "tipo": "Extensão de navegador", "texto": "Junta as automações da loja e libera em cada computador só o que ele usa.", "tecnologia": "JavaScript", "status": "Em construção", "cor": "#B9A3EC", "arte": "chaves"}
+  ],
+
+  "fluxo": {
+    "titulo": ["Da compra", "ao estande"],
+    "blocos": {
+      "scout":   {"nome": "Meta Scout", "coluna": 0, "linha": 0, "projeto": "meta-scout"},
+      "compra":  {"nome": "Compra", "coluna": 1, "linha": 0},
+      "central": {"nome": "Central de Notas", "coluna": 2, "linha": 0, "projeto": "central-de-notas"},
+      "scan":    {"nome": "TCG Scan", "coluna": 1, "linha": 1, "projeto": "tcg-scan"},
+      "estoque": {"nome": "Estoque da loja", "coluna": 2, "linha": 1},
+      "noma":    {"nome": "NOMA TCG", "coluna": 2, "linha": 2, "projeto": "noma"}
+    },
+    "ligacoes": [
+      ["scout", "compra", "o que repor"],
+      ["compra", "central", "nota fiscal"],
+      ["compra", "scan", "cartas avulsas"],
+      ["central", "estoque", "custo"],
+      ["scan", "estoque", "cadastro"],
+      ["estoque", "noma", "vai e volta"]
+    ]
+  },
+
+  "tecnologias": [
+    {"titulo": "Uso nos projetos", "cor": "#F2B134", "teclas": ["Python", "JavaScript", "TypeScript", "React", "SQLite", "Git", "PowerShell", "VPS"]},
+    {"titulo": "Estudei ou usei na faculdade", "cor": "#7DB4EA", "teclas": ["Java", "Spring", "Django", "MySQL", "PHP"]},
+    {"titulo": "IA no trabalho", "cor": "#B9A3EC", "teclas": ["Claude", "ChatGPT"]}
+  ],
+
+  "painel": {
+    "semanas": 26,
+    "segundos_do_feixe": 8,
+    "altura_da_carta": 11,
+    "faixas": [[1, "#3FA58A"], [4, "#7CF5D0"], [8, "#F2B134"], [13, "#EE7F5B"]]
+  }
+}

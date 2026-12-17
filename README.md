@@ -1,4 +1,4 @@
-<p><img src="assets/cabecalho.svg" width="100%" alt="Sergio Ferreira. Software para lojas de card game."></p>
+<p><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/cabecalho.svg" width="100%" alt="Sergio Ferreira. Software para lojas de card game."></p>
 
 Sou gerente geral de uma loja de card games e escrevo os programas que ela usa. Avaliar carta no balcão, cadastrar em lote, calcular custo, vender em evento: eu faço esse trabalho, vejo onde ele trava e construo a ferramenta.
 
@@ -9,13 +9,14 @@ Sou formado em Análise e Desenvolvimento de Sistemas. Hoje estudo dados, matem�
 ## Projetos
 
 <p align="center">
-  <img src="assets/carta-noma.svg" width="264" alt="NOMA TCG: plataforma de eventos. Em produção.">
-  <img src="assets/carta-tcg-scan.svg" width="264" alt="TCG Scan: cadastro de cartas em lote. Em uso.">
-  <img src="assets/carta-central-de-notas.svg" width="264" alt="Central de Notas: custos e notas fiscais. No ar.">
-  <img src="assets/carta-meta-scout.svg" width="264" alt="Meta Scout: análise de torneios. Em uso.">
-  <img src="assets/carta-ferramentas.svg" width="264" alt="Ferramentas: extensão de navegador. Em construção.">
-  <img src="assets/carta-fluente.svg" width="264" alt="Fluente: jogo de mundo aberto para aprender inglês. Em construção.">
+  <a href="https://www.nomatcg.com.br"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/carta-noma.svg" width="264" alt="NOMA TCG: plataforma de eventos. Em produção."></a>
+  <a href="#como-cada-um-funciona"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/carta-tcg-scan.svg" width="264" alt="TCG Scan: cadastro de cartas em lote. Em uso."></a>
+  <a href="#como-cada-um-funciona"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/carta-central-de-notas.svg" width="264" alt="Central de Notas: custos e notas fiscais. No ar."></a>
+  <a href="#como-cada-um-funciona"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/carta-meta-scout.svg" width="264" alt="Meta Scout: análise de torneios. Em uso."></a>
+  <a href="#como-cada-um-funciona"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/carta-ferramentas.svg" width="264" alt="Ferramentas: extensão de navegador. Em construção."></a>
 </p>
+
+### Como cada um funciona
 
 O código desses projetos é privado, porque eles são de uso comercial ou ainda estão em construção. Abaixo conto o problema de cada um e uma decisão que tomei no caminho.
 
@@ -84,51 +85,29 @@ O código desses projetos é privado, porque eles são de uso comercial ou ainda
 **Situação.** Em construção.
 </details>
 
-<details>
-<summary><b>Fluente</b>: aprender inglês jogando</summary>
-<br>
-
-**Problema.** Curso de inglês é fácil de largar. Um jogo bom, não.
-
-**O que faz.** É um mundo aberto em que você vive a vida do personagem, da infância à carreira, e avança usando inglês.
-
-**Decisão.** Nada entra no jogo se não ensinar inglês. A tradução ajuda do A1 ao B1 e some a partir do B2.
-
-**Situação.** Em construção, no Godot.
-</details>
-
 ### Código aberto
 
 [**Finanças pessoais com IA**](https://github.com/sergioferreiira/TCC) é o meu TCC, feito em Django. Tem transações, despesas recorrentes, metas, painel com gráficos e um assistente que usa o Gemini e só responde sobre finanças.
 
 ## Como as ferramentas se encaixam
 
-```mermaid
-flowchart TB
-    S[Meta Scout] -->|o que repor| C[Compra]
-    C -->|nota fiscal| N[Central de Notas]
-    C -->|cartas avulsas| T[TCG Scan]
-    N -->|custo| E[(Estoque da loja)]
-    T -->|cadastro| E
-    E -->|o que levar| V[NOMA TCG]
-    V -->|o que voltou| E
-```
+<p><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/fluxo.svg" width="100%" alt="Fluxo: o Meta Scout aponta o que repor e a loja compra. A nota fiscal vai para a Central de Notas, que leva o custo ao estoque. As cartas avulsas passam pelo TCG Scan, que leva o cadastro ao estoque. Do estoque, as cartas vão para o evento no NOMA TCG e voltam."></p>
 
 ## Tecnologias
 
-- **Uso nos projetos:** Python, JavaScript, TypeScript, React, SQLite, Godot, Git, PowerShell e publicação em VPS
-- **Já estudei ou usei na faculdade:** Java, Spring, Django, MySQL e PHP
-- **IA no trabalho:** Claude e ChatGPT para programar, revisar e documentar
+<p><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/teclado.svg" width="100%" alt="Uso nos projetos: Python, JavaScript, TypeScript, React, SQLite, Git, PowerShell e VPS. Estudei ou usei na faculdade: Java, Spring, Django, MySQL e PHP. IA no trabalho: Claude e ChatGPT."></p>
 
 ## Atividade
 
-<p><img src="assets/atividade.svg" width="100%" alt="Gráfico de contribuições no GitHub nos últimos 12 meses, por semana."></p>
+Cada carta é uma contribuição e cada pilha é um dia. [Abra em 3D](https://sergioferreiira.github.io/sergioferreiira/) para girar a mesa e reescrever a regra do gráfico.
 
-<sub>As imagens desta página são geradas por um [script em Python](scripts/gerar.py) e atualizadas todo dia pelo GitHub Actions.</sub>
+<p><a href="https://sergioferreiira.github.io/sergioferreiira/"><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/painel.svg" width="100%" alt="Painel 3D animado com as contribuições dos últimos meses no GitHub."></a></p>
+
+<sub>Esta página é desenhada por [código Python](scripts), a partir de [um arquivo de configuração](perfil.json), e se atualiza sozinha ao longo do dia.</sub>
 
 <details>
 <summary><b>In English</b></summary>
 <br>
 
-I'm the general manager of a trading card game store in Brazil, and I build the software it runs on: a point-of-sale platform for events, a batch card scanner, an invoice and cost tracker, and a tool that turns tournament results into restocking lists. I'm also making an open-world game that teaches English. Reach me at [dev.sergioferreira@gmail.com](mailto:dev.sergioferreira@gmail.com).
+I'm the general manager of a trading card game store in Brazil, and I build the software it runs on: a point-of-sale platform for events, a batch card scanner, an invoice and cost tracker, and a tool that turns tournament results into restocking lists. Reach me at [dev.sergioferreira@gmail.com](mailto:dev.sergioferreira@gmail.com).
 </details>

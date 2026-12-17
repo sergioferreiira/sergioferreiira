@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilha de commits | Sergio Ferreira</title>
+<meta name="description" content="Cada contribuição no GitHub é uma carta. Gire a mesa e reescreva a regra do gráfico.">
+<style>
+@font-face{font-family:Titulo;src:url(fontes/titulo.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/texto.ttf);font-display:swap}
+:root{--tinta:#0C2731;--mesa:#123B47;--papel:#F6F4EC;--claro:#BFDAD8;--feixe:#7CF5D0;--ouro:#F2B134;--coral:#EE7F5B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--tinta);color:var(--papel);font:16px/1.45 Texto,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:fixed;left:24px;top:20px;pointer-events:none}
+h1{margin:0;font:800 clamp(52px,8vw,92px)/.9 Titulo,sans-serif;color:var(--ouro);font-variant-numeric:tabular-nums}
+header p{margin:8px 0 0;max-width:22em}
+header small{color:var(--claro);font-size:14px}
+#dica{position:fixed;pointer-events:none;background:var(--papel);color:var(--tinta);padding:6px 10px;border-radius:6px;font-size:14px;transform:translate(-50%,-150%);display:none;white-space:nowrap}
+#editor{position:fixed;right:20px;top:20px;width:min(400px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;background:var(--tinta);border:1px solid #2b5561;border-radius:12px}
+summary{padding:12px 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"abrir";color:var(--feixe)}details[open] summary::after{content:"fechar"}
+.corpo{padding:0 16px 16px}
+.prontas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;color:var(--papel);background:var(--mesa);border:1px solid #2b5561;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--feixe)}button[aria-pressed=true]{background:var(--feixe);border-color:var(--feixe);color:var(--tinta)}
+textarea{display:block;width:100%;height:210px;resize:vertical;background:#081c24;color:var(--papel);border:1px solid #2b5561;border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Consolas,Menlo,monospace;tab-size:2}
+:focus-visible{outline:2px solid var(--feixe);outline-offset:2px}
+#erro{min-height:1.5em;margin:8px 0 0;color:#FF9C7D;font-size:14px}
+.ajuda{margin:4px 0 0;color:var(--claro);font-size:14px}code{color:var(--feixe)}
+a{color:var(--feixe)}
+#volta{position:fixed;left:24px;bottom:20px}
+#falha{position:fixed;inset:0;display:none;place-content:center;text-align:center;padding:24px;background:var(--tinta)}
+@media(max-width:720px){#editor{top:auto;bottom:56px;right:16px;width:calc(100vw - 32px);max-height:62dvh}textarea{height:150px;font-size:16px}#volta{left:16px;bottom:16px}header{left:16px;top:16px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="cena" aria-label="Gráfico 3D das contribuições: cada carta é uma contribuição, cada pilha é um dia"></canvas>
+<header><h1 id="total">0</h1><p>contribuições em 12 meses. Cada carta é uma.</p><small id="quando"></small></header>
+<details id="editor">
+  <summary>Programar o gráfico</summary>
+  <div class="corpo">
+    <div class="prontas" id="prontas"></div>
+    <label for="codigo" class="ajuda">A regra roda para cada dia, a cada quadro:</label>
+    <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="erro" role="status"></p>
+    <p class="ajuda"><code>d.total</code> contribuições, <code>d.semana</code> 0 a 52, <code>d.dia</code> 0 (domingo) a 6, <code>d.mes</code> 1 a 12, <code>d.soma</code> acumulado, <code>t</code> segundos. Devolva <code>cartas</code>, e se quiser <code>cor</code>, <code>sobe</code> e <code>gira</code>.</p>
+  </div>
+</details>
+<div id="dica"></div>
+<a id="volta" href="https://github.com/sergioferreiira">Voltar ao GitHub</a>
+<div id="falha"><p>Não consegui carregar o gráfico 3D aqui.<br><a href="https://github.com/sergioferreiira">Ver a versão animada no GitHub</a></p></div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const falhou = e => { console.error(e); $('falha').style.display = 'grid'; };
+const REGRAS = {
+  'Pilhas': `// uma carta por contribuição\nreturn {\n  cartas: d.total,\n}`,
+  'Onda': `// as pilhas flutuam como no mar\nconst onda = Math.sin(t * 2 + d.semana * 0.4 + d.dia * 0.5)\nreturn {\n  cartas: Math.max(1, d.total),\n  sobe: 1 + onda,\n  cor: d.total ? undefined : '#1F5A68',\n}`,
+  'Acumulado': `// cresce com o total do ano\nreturn {\n  cartas: Math.ceil(d.soma / 8),\n  cor: d.total ? '#F2B134' : '#2F7F86',\n}`,
+  'Redemoinho': `// quem trabalhou mais gira mais\nreturn {\n  cartas: d.total,\n  gira: t * 0.4 * d.total,\n  sobe: d.total * 0.15,\n}`,
+};
+let regra = d => ({ cartas: d.total });
+function compila(texto) {
+  try {
+    const f = new Function('d', 't', texto);
+    const teste = f({ data: '2026-01-01', total: 3, semana: 1, dia: 1, mes: 1, soma: 3 }, 0);
+    if (!teste || !Number.isFinite(teste.cartas)) throw new Error('a regra precisa devolver { cartas: número }');
+    regra = f; $('erro').textContent = '';
+  } catch (e) { $('erro').textContent = 'Erro: ' + e.message; }
+}
+for (const [nome, texto] of Object.entries(REGRAS)) {
+  const b = document.createElement('button');
+  b.textContent = nome; b.setAttribute('aria-pressed', nome === 'Pilhas');
+  b.onclick = () => { $('codigo').value = texto; compila(texto); marca(b); };
+  $('prontas').append(b);
+}
+const marca = b => [...$('prontas').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+$('codigo').value = REGRAS['Pilhas'];
+$('codigo').oninput = e => { compila(e.target.value); marca(null); };
+if (innerWidth > 900) $('editor').open = true;
+
+const FONTES = [...(new URLSearchParams(location.search).has('local') ? [] : ['https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/dados.json']), 'dados.json'];
+async function carrega() {
+  for (const f of FONTES) { try { const r = await fetch(f, { cache: 'no-cache' }); if (r.ok) return r.json(); } catch {} }
+  throw new Error('sem dados');
+}
+
+try {
+  const [THREE, { OrbitControls }, dados] = await Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), carrega()]);
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let soma = 0;
+  const dias = dados.semanas.flatMap((s, semana) => s.map(([data, total]) => {
+    soma += total;
+    return { data, total, semana, soma, mes: +data.slice(5, 7), dia: new Date(data + 'T12:00').getDay() };
+  }));
+  const q = dados.semanas.length;
+  $('quando').textContent = 'Atualizado em ' + new Date(dados.atualizado).toLocaleString('pt-BR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+
+  const gl = new THREE.WebGLRenderer({ canvas: $('cena'), antialias: true });
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const cena = new THREE.Scene();
+  cena.background = new THREE.Color('#0C2731');
+  cena.fog = new THREE.Fog('#0C2731', 55, 120);
+  const cam = new THREE.PerspectiveCamera(38, 1, .1, 300);
+  const orb = new OrbitControls(cam, gl.domElement);
+  orb.enableDamping = true; orb.maxPolarAngle = 1.5; orb.minDistance = 8; orb.maxDistance = 110;
+  orb.autoRotate = !calmo; orb.autoRotateSpeed = .35;
+  orb.addEventListener('start', () => { orb.autoRotate = false; });
+  cena.add(new THREE.HemisphereLight('#dffaf2', '#16424f', 2.2));
+  const sol = new THREE.DirectionalLight('#fff3d6', 2.4); sol.position.set(-14, 30, 18); cena.add(sol);
+
+  const MAX = 24000, PASSO = .34, o = new THREE.Object3D(), cor = new THREE.Color();
+  const base = new THREE.InstancedMesh(new THREE.BoxGeometry(.86, .06, .86), new THREE.MeshLambertMaterial({ color: '#1C5362' }), dias.length);
+  const X = d => d.semana - q / 2, Z = d => (d.dia - 3);
+  dias.forEach((d, i) => { o.position.set(X(d), -.05, Z(d)); o.updateMatrix(); base.setMatrixAt(i, o.matrix); });
+  cena.add(base);
+  const cartas = new THREE.InstancedMesh(new THREE.BoxGeometry(.72, .27, .8), new THREE.MeshLambertMaterial(), MAX);
+  cartas.setColorAt(0, cor); cartas.frustumCulled = false; cena.add(cartas);
+  const feixe = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 5), new THREE.ShaderMaterial({
+    transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 u;void main(){float a=pow(1.-u.y,2.2)*.55+step(u.y,.015);gl_FragColor=vec4(.49,.96,.82,a);}',
+  }));
+  feixe.rotation.y = Math.PI / 2; feixe.position.y = 2.5; cena.add(feixe);
+
+  const faixas = dados.faixas.map(([m, c]) => [m, new THREE.Color(c)]);
+  const faixa = i => { let c = faixas[0][1]; for (const [m, k] of faixas) if (i + 1 >= m) c = k; return c; };
+  const alturas = new Float32Array(dias.length), donos = new Int32Array(MAX), cache = new Map();
+  const lerCor = s => { if (!cache.has(s)) { if (cache.size > 500) cache.clear(); cache.set(s, new THREE.Color(s)); } return cache.get(s); };
+  const raio = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9);
+  let px = 0, py = 0;
+  gl.domElement.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; mouse.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2); });
+  gl.domElement.addEventListener('pointerleave', () => mouse.set(9, 9));
+
+  function ajusta() {
+    const larg = innerWidth, alt = innerHeight, painel = larg > 900 ? 400 : 0;
+    gl.setSize(larg, alt, false); cam.aspect = larg / alt;
+    if (painel) cam.setViewOffset(larg, alt, painel / 2, 0, larg, alt); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+  }
+  addEventListener('resize', ajusta); ajusta();
+  const perto = Math.max(1, 1.45 / cam.aspect);
+  if (cam.aspect > 1) { orb.target.set(q * .33, 1.5, 0); cam.position.set(q * .33 - 13 * perto, 14 * perto, 25 * perto); }
+  else { orb.target.set(q * .3, .5, 0); cam.position.set(q * .5 + 15, 17, 19); }
+  orb.update();
+
+  const inicio = performance.now();
+  let quadros = 0;
+  function desenha() {
+    const t = (performance.now() - inicio) / 1000, varre = calmo ? -99 : ((t % 8) / 8) * (q + 8) - q / 2 - 4;
+    feixe.position.x = varre; feixe.visible = !calmo;
+    let k = 0;
+    try {
+      for (let i = 0; i < dias.length; i++) {
+        const d = dias[i], v = regra(d, calmo ? 0 : t) || {};
+        const alvo = Math.min(60, Math.max(0, +v.cartas || 0));
+        const solta = calmo || t > .4 + d.semana * .035;
+        alturas[i] += ((solta ? alvo : 0) - alturas[i]) * (calmo ? 1 : .09);
+        if (Math.abs(alvo - alturas[i]) < .02 && solta) alturas[i] = alvo;
+        const pulo = Math.max(0, 1 - Math.abs(X(d) - varre) / 1.6) * .5, inteiro = Math.ceil(alturas[i]);
+        for (let j = 0; j < inteiro && k < MAX; j++) {
+          const queda = j === inteiro - 1 ? (inteiro - alturas[i]) * 5 : 0;
+          o.position.set(X(d), .14 + j * PASSO + (+v.sobe || 0) + pulo * (j + 1) / inteiro + queda, Z(d));
+          o.rotation.y = (+v.gira || 0) * (1 + j * .06); o.updateMatrix();
+          cartas.setMatrixAt(k, o.matrix); cartas.setColorAt(k, v.cor ? lerCor(v.cor) : faixa(j)); donos[k++] = i;
+        }
+      }
+    } catch (e) { $('erro').textContent = 'Erro: ' + e.message; regra = d => ({ cartas: d.total }); }
+    cartas.count = k; cartas.instanceMatrix.needsUpdate = true; cartas.instanceColor.needsUpdate = true;
+    $('total').textContent = Math.round(dados.total * (calmo ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.4), 3)));
+    if (quadros++ % 6 === 0) {
+      raio.setFromCamera(mouse, cam); cartas.boundingSphere = null;
+      const a = mouse.x < 2 ? raio.intersectObjects([cartas, base])[0] : null, dica = $('dica');
+      if (a) {
+        const d = dias[a.object === cartas ? donos[a.instanceId] : a.instanceId];
+        dica.textContent = new Date(d.data + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) + ': ' + (d.total === 1 ? '1 contribuição' : d.total ? d.total + ' contribuições' : 'nenhuma contribuição');
+        dica.style.cssText = `display:block;left:${px}px;top:${py}px`;
+      } else dica.style.display = 'none';
+    }
+    orb.update(); gl.render(cena, cam);
+  }
+  gl.setAnimationLoop(desenha);
+  window.__cena = { gl, desenha, compila, alturas, cartas, get atraso() { return performance.now() - inicio; } };
+} catch (e) { falhou(e); }
+</script>
+</body>
+</html>
