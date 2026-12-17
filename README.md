@@ -1,70 +1,134 @@
-<div align="center">
-  <img src="https://i.pinimg.com/originals/0f/25/e4/0f25e4668c1c7740b5ed41835339d67f.gif" alt="Software Developer">
-</div>
+<p><img src="assets/cabecalho.svg" width="100%" alt="Sergio Ferreira. Software para lojas de card game."></p>
 
-# 🚀 Olá, eu sou Sergio - Software Developer 
+Sou gerente geral de uma loja de card games e escrevo os programas que ela usa. Avaliar carta no balcão, cadastrar em lote, calcular custo, vender em evento: eu faço esse trabalho, vejo onde ele trava e construo a ferramenta.
 
-## Sobre mim
+Sou formado em Análise e Desenvolvimento de Sistemas. Hoje estudo dados, matemática e IA aplicada.
 
-✨ Gamer, Biker , Curioso. ✨
+[nomatcg.com.br](https://www.nomatcg.com.br) · [dev.sergioferreira@gmail.com](mailto:dev.sergioferreira@gmail.com) · [Instagram](https://www.instagram.com/dev.sergioferreira/)
 
-## Habilidades Tecnológicas
+## Projetos
 
-💻 Tecnologias:
+<p align="center">
+  <img src="assets/carta-noma.svg" width="264" alt="NOMA TCG: plataforma de eventos. Em produção.">
+  <img src="assets/carta-tcg-scan.svg" width="264" alt="TCG Scan: cadastro de cartas em lote. Em uso.">
+  <img src="assets/carta-central-de-notas.svg" width="264" alt="Central de Notas: custos e notas fiscais. No ar.">
+  <img src="assets/carta-meta-scout.svg" width="264" alt="Meta Scout: análise de torneios. Em uso.">
+  <img src="assets/carta-ferramentas.svg" width="264" alt="Ferramentas: extensão de navegador. Em construção.">
+  <img src="assets/carta-fluente.svg" width="264" alt="Fluente: jogo de mundo aberto para aprender inglês. Em construção.">
+</p>
 
--  Linguagens de Programação: 
+O código desses projetos é privado, porque eles são de uso comercial ou ainda estão em construção. Abaixo conto o problema de cada um e uma decisão que tomei no caminho.
 
-    [![My Skills](https://skillicons.dev/icons?i=java,javascript,python)](https://skillicons.dev)
-- Frameworks e Bibliotecas: 
+<details>
+<summary><b>NOMA TCG</b>: vender em evento sem perder o controle do estoque</summary>
+<br>
 
-    [![My Skills](https://skillicons.dev/icons?i=spring,react,django)](https://skillicons.dev)
-- Dados: 
+**Problema.** Num evento, a loja compra e vende carta ao mesmo tempo, com várias pessoas no estande e pouco tempo por cliente.
 
-    [![My Skills](https://skillicons.dev/icons?i=mysql)](https://skillicons.dev)
-- Ferramentas e Tecnologias: 
+**O que faz.** Reúne estoque, compra, caixa e venda num sistema só, usado no computador e no celular. O vendedor lê o código da carta com a câmera. Cada ação fica registrada com o nome de quem fez.
 
-    [![My Skills](https://skillicons.dev/icons?i=vscode,git,visualstudio,postman)](https://skillicons.dev)
+**Decisão.** Uma compra só entra no estoque depois que o caixa confere a carta e marca como o cliente foi pago. É um passo a mais, e evita vender o que ainda não foi conferido.
 
-## Projetos 
+**Situação.** Em produção em [nomatcg.com.br](https://www.nomatcg.com.br), já usado em evento.
+</details>
 
-🎨 Aqui estão alguns dos meus projetos:
+<details>
+<summary><b>TCG Scan</b>: cadastrar uma pilha de cartas sem digitar uma por uma</summary>
+<br>
 
-1. [Projeto 1](https://devsergioferreira.site/): Meu site.
-2. [Projeto 2](https://github.com/[seu-usuario]/projeto2): xxxxxxxxxxx.
-3. [Projeto 3](https://github.com/[seu-usuario]/projeto3): xxxxxxxxxxx.
+**Problema.** Cadastrar carta avulsa à mão é lento, e cada jogo tem suas coleções, versões e tipos de foil.
 
+**O que faz.** Lê a pilha num scanner de mesa, reconhece cada carta e gera o arquivo de cadastro da loja. Atende vários jogos.
 
-## Vamos Conectar!
+**Decisão.** No começo, o que o programa reconhecia já ia como certo, e os erros viravam retrabalho. Hoje toda carta passa por uma tela de revisão antes de seguir.
 
-[![Instagram](https://img.shields.io/badge/-sergio-purple?style=flat-square&logo=Instagram&logoColor=white&link={Link})](https://www.instagram.com/dev.sergioferreira/?next=%2F)
+**Tecnologia.** Python no computador da loja, com JavaScript no navegador.
+</details>
 
-<table>
-  <tr>
-    <td>
-      <img
-        align="left"
-        src="https://github-readme-stats.vercel.app/api?username=sergioferreiira&theme=dark&hide_border=false&include_all_commits=true"
-        alt="Github Stats"
-      />
-    </td>
-    <td>
-      <img
-        align="left"
-        src="https://github-readme-stats.vercel.app/api/top-langs/?username=sergioferreiira&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact"
-        alt="Github Stats"
-      />
-    </td>
-    <td>
-      <br />
-      <img
-        align="left"
-        src="https://github-readme-streak-stats.herokuapp.com/?user=sergioferreiira&theme=dark&hide_border=false"
-        alt="Github Stats"
-      />
-    </td>
-  </tr>
-</table>
+<details>
+<summary><b>Central de Notas</b>: saber quanto cada produto custou de verdade</summary>
+<br>
 
+**Problema.** O nome que vem na nota fiscal nem sempre é o do produto na prateleira. Sem essa ligação, não dá para saber o custo nem até onde o preço pode baixar.
 
+**O que faz.** Liga cada item da nota ao produto da loja, para mostrar custo, estoque e tempo parado.
 
-	
+**Decisão.** As permissões são separadas: quem recebe a mercadoria só lança a nota, e o vínculo com o documento oficial fica com o dono.
+
+**Tecnologia.** React, TypeScript e SQLite.
+</details>
+
+<details>
+<summary><b>Meta Scout</b>: comprar o que vai vender</summary>
+<br>
+
+**Problema.** A procura por uma carta muda conforme os resultados dos torneios, e acompanhar isso à mão em vários jogos não dá.
+
+**O que faz.** Reúne listas de torneio, mostra as cartas mais usadas por formato e cruza com o estoque para apontar o que repor. Exporta tudo em planilha.
+
+**Decisão.** Ele nunca começa sozinho e faz o mínimo de consultas possível, para não pesar nos sites que visita.
+
+**Tecnologia.** JavaScript.
+</details>
+
+<details>
+<summary><b>Ferramentas</b>: uma extensão no lugar de vários scripts soltos</summary>
+<br>
+
+**Problema.** As automações da loja cresceram uma a uma. Ficou difícil saber qual versão roda em cada computador.
+
+**O que faz.** Junta tudo numa extensão de navegador própria, com atualização em um clique.
+
+**Decisão.** Cada computador recebe um código de acesso que libera só as ferramentas daquele setor.
+
+**Situação.** Em construção.
+</details>
+
+<details>
+<summary><b>Fluente</b>: aprender inglês jogando</summary>
+<br>
+
+**Problema.** Curso de inglês é fácil de largar. Um jogo bom, não.
+
+**O que faz.** É um mundo aberto em que você vive a vida do personagem, da infância à carreira, e avança usando inglês.
+
+**Decisão.** Nada entra no jogo se não ensinar inglês. A tradução ajuda do A1 ao B1 e some a partir do B2.
+
+**Situação.** Em construção, no Godot.
+</details>
+
+### Código aberto
+
+[**Finanças pessoais com IA**](https://github.com/sergioferreiira/TCC) é o meu TCC, feito em Django. Tem transações, despesas recorrentes, metas, painel com gráficos e um assistente que usa o Gemini e só responde sobre finanças.
+
+## Como as ferramentas se encaixam
+
+```mermaid
+flowchart TB
+    S[Meta Scout] -->|o que repor| C[Compra]
+    C -->|nota fiscal| N[Central de Notas]
+    C -->|cartas avulsas| T[TCG Scan]
+    N -->|custo| E[(Estoque da loja)]
+    T -->|cadastro| E
+    E -->|o que levar| V[NOMA TCG]
+    V -->|o que voltou| E
+```
+
+## Tecnologias
+
+- **Uso nos projetos:** Python, JavaScript, TypeScript, React, SQLite, Godot, Git, PowerShell e publicação em VPS
+- **Já estudei ou usei na faculdade:** Java, Spring, Django, MySQL e PHP
+- **IA no trabalho:** Claude e ChatGPT para programar, revisar e documentar
+
+## Atividade
+
+<p><img src="assets/atividade.svg" width="100%" alt="Gráfico de contribuições no GitHub nos últimos 12 meses, por semana."></p>
+
+<sub>As imagens desta página são geradas por um [script em Python](scripts/gerar.py) e atualizadas todo dia pelo GitHub Actions.</sub>
+
+<details>
+<summary><b>In English</b></summary>
+<br>
+
+I'm the general manager of a trading card game store in Brazil, and I build the software it runs on: a point-of-sale platform for events, a batch card scanner, an invoice and cost tracker, and a tool that turns tournament results into restocking lists. I'm also making an open-world game that teaches English. Reach me at [dev.sergioferreira@gmail.com](mailto:dev.sergioferreira@gmail.com).
+</details>
