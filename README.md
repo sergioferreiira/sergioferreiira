@@ -1,6 +1,6 @@
 <p><img src="https://raw.githubusercontent.com/sergioferreiira/sergioferreiira/output/cabecalho.svg" width="100%" alt="Sergio Ferreira. Software para lojas de card game."></p>
 
-Sou gerente geral de uma loja de card games e escrevo os programas que ela usa. Avaliar carta no balcão, cadastrar em lote, calcular custo, vender em evento: eu faço esse trabalho, vejo onde ele trava e construo a ferramenta.
+Sou gestor geral de uma loja de card games e escrevo os programas que ela usa. Avaliar carta no balcão, cadastrar em lote, calcular custo, vender em evento: eu faço esse trabalho, vejo onde ele trava e construo a ferramenta.
 
 Sou formado em Análise e Desenvolvimento de Sistemas. Hoje estudo dados, matemática e IA aplicada.
 
