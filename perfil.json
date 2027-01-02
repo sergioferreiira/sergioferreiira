@@ -1,0 +1,48 @@
+{
+  "usuario": "sergioferreiira",
+  "nome": ["Sergio", "Ferreira"],
+  "frases": ["Conheço a operação. Construo o sistema.", "Gestão, automação e dados", "Python, JavaScript, React e SQL"],
+
+  "cores": {"tinta": "#0C2731", "mesa": "#123B47", "papel": "#F6F4EC", "suave": "#4C666D", "claro": "#BFDAD8", "feixe": "#7CF5D0"},
+
+  "projetos": [
+    {"id": "operacao", "nome": "Operação", "tipo": "Gestão de varejo", "texto": "Equipe, compras, estoque, vendas, atendimento e eventos no dia a dia.", "tecnologia": "Loja e eventos", "status": "Todo dia", "cor": "#F2B134", "arte": "estande"},
+    {"id": "automacao", "nome": "Automação", "tipo": "Processos", "texto": "Encontro a tarefa repetida e decido o que vale automatizar.", "tecnologia": "Python, JavaScript", "status": "Em uso", "cor": "#B9A3EC", "arte": "chaves"},
+    {"id": "sistemas", "nome": "Sistemas web", "tipo": "Desenvolvimento", "texto": "Do requisito à publicação, com testes e manutenção depois.", "tecnologia": "React, FastAPI", "status": "Em uso", "cor": "#7DB4EA", "arte": "codigo"},
+    {"id": "dados", "nome": "Dados", "tipo": "Apoio à decisão", "texto": "Junto a informação espalhada para decidir com número, não com palpite.", "tecnologia": "SQL, Excel", "status": "Em uso", "cor": "#6FC3A6", "arte": "barras"},
+    {"id": "financas", "nome": "Finanças", "tipo": "Meu TCC", "texto": "Finanças pessoais com metas, painel de gráficos e um assistente de IA.", "tecnologia": "Django", "status": "Código aberto", "cor": "#EE7F5B", "arte": "alvo"}
+  ],
+
+  "fluxo": {
+    "titulo": ["Do problema ao uso"],
+    "blocos": {
+      "problema": {"nome": "Problema", "coluna": 0, "linha": 0, "cor": "#F2B134", "arte": "estande"},
+      "regras":   {"nome": "Regras", "coluna": 1, "linha": 0, "cor": "#B9A3EC", "arte": "chaves"},
+      "codigo":   {"nome": "Código", "coluna": 2, "linha": 0, "cor": "#7DB4EA", "arte": "codigo"},
+      "testes":   {"nome": "Testes", "coluna": 2, "linha": 1, "cor": "#6FC3A6", "arte": "lista"},
+      "no-ar":    {"nome": "Publicação", "coluna": 1, "linha": 1, "cor": "#EE7F5B", "arte": "sobe"},
+      "uso":      {"nome": "Uso", "coluna": 0, "linha": 1, "cor": "#7CF5D0", "arte": "barras"}
+    },
+    "ligacoes": [
+      ["problema", "regras", "entender"],
+      ["regras", "codigo", "construir"],
+      ["codigo", "testes", "conferir"],
+      ["testes", "no-ar", "liberar"],
+      ["no-ar", "uso", "entregar"],
+      ["uso", "problema", "melhorar"]
+    ]
+  },
+
+  "tecnologias": [
+    {"titulo": "Uso no trabalho", "cor": "#F2B134", "teclas": ["Python", "FastAPI", "JavaScript", "TypeScript", "React", "SQL", "APIs REST", "Git", "Linux", "Excel"]},
+    {"titulo": "Estudei ou usei na faculdade", "cor": "#7DB4EA", "teclas": ["Java", "Spring", "Django", "MySQL", "PHP"]},
+    {"titulo": "IA no trabalho", "cor": "#B9A3EC", "teclas": ["Claude", "ChatGPT"]}
+  ],
+
+  "painel": {
+    "semanas": 26,
+    "segundos_do_feixe": 8,
+    "altura_do_bloco": 11,
+    "faixas": [[1, "#3FA58A"], [4, "#7CF5D0"], [8, "#F2B134"], [13, "#EE7F5B"]]
+  }
+}
